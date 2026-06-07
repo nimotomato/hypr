@@ -1,0 +1,22 @@
+# This config is a STUB! This should never be generated.
+# Use the default lua config from https://github.com/hyprwm/Hyprland/blob/main/example/hyprland.lua
+
+exec-once = /usr/lib/hyprpolkitagent/hyprpolkitagent
+exec-once = hyprpaper
+exec-once = waybar
+
+input {
+		kb_layout = se
+}
+
+$mainMod = SUPER
+$terminal = kitty
+$fileManager = dolphin
+$menu = hyprlauncher
+
+bind = $mainMod, Return, exec, $terminal
+bind = $mainMod+SHIFT, Q, killactive,
+bind = $mainMod, M, exec, command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch exit
+bind = $mainMod, E, exec, $fileManager
+bind = $mainMod, V, togglefloating,
+bind = $mainMod, Space, exec, $menu
